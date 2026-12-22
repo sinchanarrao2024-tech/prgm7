@@ -13,7 +13,7 @@ pipeline {
         stage('Build') {
             steps {
                 echo 'Compiling Java application'
-                bat 'javac App.java AppTest.java'
+                bat 'javac app.java AppTest.java'
             }
         }
 
