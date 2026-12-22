@@ -1,5 +1,3 @@
+print("Student Calculator Application")
 
-
-    print("Student Calculator Application")
-    print("Addition:")
    
