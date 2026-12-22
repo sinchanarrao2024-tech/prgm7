@@ -12,7 +12,7 @@ pipeline {
         stage('Build') {
             steps {
                 echo 'Checking Python application'
-                bat '"C:\Users\Sinchana R Rao\AppData\Local\Programs\Python\Python315\python.exe" py -m py_compile app.py'
+                bat '"C:\Users\Sinchana R Rao\AppData\Local\Programs\Python\Python315\python.exe" -m py_compile app.py'
             }
         }
 
