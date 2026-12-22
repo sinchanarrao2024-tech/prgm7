@@ -1,37 +1,42 @@
+pipeline {
+    agent any
 
-import unittest
+    stages {
 
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
 
-def add(a, b):
-    return a + b
+        stage('Build') {
+            steps {
+                echo 'Checking Python application'
+                bat 'python -m py_compile app.py'
+            }
+        }
 
-def subtract(a, b):
-    return a - b
+        stage('Test') {
+            steps {
+                echo 'Executing automated tests'
+                bat 'python -m unittest app'
+            }
+        }
 
-def multiply(a, b):
-    return a * b
+        stage('Run Application') {
+            steps {
+                bat 'python app.py'
+            }
+        }
+    }
 
+    post {
+        success {
+            echo 'CI Pipeline completed successfully'
+        }
 
-
-class TestCalculator(unittest.TestCase):
-
-    def test_add(self):
-        self.assertEqual(add(20, 20), 40)
-
-    def test_subtract(self):
-        self.assertEqual(subtract(30, 10), 40)
-
-    def test_multiply(self):
-        self.assertEqual(multiply(5, 4), 20)
-
-
-
-if __name__ == "__main__":
-
-    print("Student Calculator Application")
-    print("Addition:", add(20, 20))
-    print("Subtraction:", subtract(30, 10))
-    print("Multiplication:", multiply(5, 4))
-
-    print("\nExecuting Automated Tests...\n")
-    unittest.main(argv=['first-arg-is-ignored'], exit=False)
+        failure {
+            echo 'CI Pipeline failed'
+        }
+    }
+}
