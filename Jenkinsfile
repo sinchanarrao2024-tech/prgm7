@@ -1,44 +1,37 @@
 
-pipeline {
-    agent any
+import unittest
 
-    stages {
+# Application code
+def add(a, b):
+    return a + b
 
-        stage('Checkout') {
-            steps {
-                checkout scm
-            }
-        }
+def subtract(a, b):
+    return a - b
 
-        stage('Build') {
-            steps {
-                echo 'Compiling Java application'
-                bat 'javac app.java AppTest.java'
-            }
-        }
+def multiply(a, b):
+    return a * b
 
-        stage('Test') {
-            steps {
-                echo 'Executing automated tests'
-                bat 'java -cp . AppTest'
-            }
-        }
 
-        stage('Run Application') {
-            steps {
-                echo 'Running Java application'
-               bat 'java -cp . app'
-            }
-        }
-    }
+# Automated test cases
+class TestCalculator(unittest.TestCase):
 
-    post {
-        success {
-            echo 'CI Pipeline completed successfully'
-        }
+    def test_add(self):
+        self.assertEqual(add(20, 20), 40)
 
-        failure {
-            echo 'CI Pipeline failed'
-        }
-    }
-}
+    def test_subtract(self):
+        self.assertEqual(subtract(30, 10), 40)
+
+    def test_multiply(self):
+        self.assertEqual(multiply(5, 4), 20)
+
+
+# Main application
+if __name__ == "__main__":
+
+    print("Student Calculator Application")
+    print("Addition:", add(20, 20))
+    print("Subtraction:", subtract(30, 10))
+    print("Multiplication:", multiply(5, 4))
+
+    print("\nExecuting Automated Tests...\n")
+    unittest.main(argv=['first-arg-is-ignored'], exit=False)
